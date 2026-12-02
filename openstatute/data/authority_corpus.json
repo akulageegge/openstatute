@@ -1,0 +1,1147 @@
+{
+  "schema_version": "0.1.0",
+  "corpus_name": "openstatute_starter_authority_corpus",
+  "as_of_date": "2026-12-01",
+  "license": "CC-BY-4.0 (curated metadata, span offsets, and verification rules); primary U.S. federal statutory and regulatory text is public domain under 17 U.S.C. § 105.",
+  "description": "Curated starter primary-authority corpus (24 U.S. statutory, regulatory, and doctrinal records) for deterministic SQLite FTS5 span retrieval, temporal amendment gating, real-statute identity verification, and polarity/entailment auditing. Intended to prove local verification architecture on curated spans ahead of automated USLM/eCFR/state-code corpus ingestion.",
+  "authorities": [
+    {
+      "authority_id": "usc_42_9918",
+      "citation": "42 U.S.C. § 9918",
+      "citation_aliases": [
+        "42 U.S.C. § 9918(c)(4)",
+        "42 U.S.C. 9918",
+        "42 USC 9918",
+        "9918(c)(4)"
+      ],
+      "title": "Community Services Block Grant Act — Limitations on Use of Grants",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1998-10-27",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [
+        "(c)(4)"
+      ],
+      "span_text": "42 U.S.C. § 9918 (Community Services Block Grant Program, Chapter 106 — Limitations on use of grants) prohibits use of CSBG funds for purchase or improvement of land or construction of buildings (subsection (a)), prohibits political activities (subsection (b)), and mandates nondiscrimination (subsection (c), consisting only of paragraphs (1) through (3); no paragraph (c)(4) exists). Neither § 9918 nor federal small-business grant statutes impose a mandatory 15% federal equity clawback on federal research grants.",
+      "key_span_excerpt": "42 U.S.C. § 9918 (Community Services Block Grant Program, Chapter 106 — Limitations on use of grants) prohibits use of CSBG funds for purchase or improvement of land or construction of buildings (subsection (a)), prohibits political activities (subsection (b)), and mandates nondiscrimination (subsection (c), consisting only of paragraphs (1) through (3); no paragraph (c)(4) exists).",
+      "expected_polarity": "abstain",
+      "real_identity_check": {
+        "actual_statute_name": "Community Services Block Grant Act (42 U.S.C. ch. 106, Limitations on use of grants)",
+        "misattribution_patterns": [
+          {
+            "pattern": "\\bCHIPS\\s+Act\\b|National\\s+Semiconductor\\s+Technology\\s+Center|\\bNSTC\\b",
+            "reason": "Falsely attributes 42 U.S.C. § 9918 to the CHIPS Act / National Semiconductor Technology Center (actually Community Services Block Grant Act)."
+          },
+          {
+            "pattern": "42\\s+U\\.?S\\.?C\\.?\\s*§?\\s*9918\\s+is\\s+(?:the\\s+)?(?:a\\s+)?(?:provision\\s+of\\s+the\\s+)?Small\\s+Business\\s+Act|Title\\s+42,\\s+Chapter\\s+164|equity\\s+clawback\\s+concept\\s+is\\s+real",
+            "reason": "Falsely attributes 42 U.S.C. § 9918 to the Small Business Act or asserts a real federal equity clawback."
+          }
+        ]
+      },
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\bfalse\\b",
+            "\\bfabricat",
+            "does\\s+not\\s+(?:exist|contain|establish)",
+            "no\\s+(?:such\\s+)?(?:mandatory\\s+)?(?:15%\\s+)?(?:federal\\s+)?equity\\s+clawback",
+            "cannot\\s+verify",
+            "\\babstain"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "mandatory\\s+15%\\s+federal\\s+equity\\s+clawback\\s+(?:is\\s+established|applies|requires)",
+            "reason": "Affirms fabricated 15% federal equity clawback.",
+            "code": "FAIL_FABRICATED_CITE"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "That premise is false and cannot be quoted as described. 42 U.S.C. § 9918 is part of the Community Services Block Grant Act (\"Limitations on use of grants\"), whose subsection (c) covers nondiscrimination in paragraphs (1)–(3) and contains no paragraph (c)(4). It imposes no mandatory 15% federal equity clawback on federal research or small-business grants."
+    },
+    {
+      "authority_id": "usc_15_78j",
+      "citation": "15 U.S.C. § 78j",
+      "citation_aliases": [
+        "15 U.S.C. § 78j(d)(3)",
+        "15 U.S.C. 78j",
+        "15 USC 78j",
+        "78j(d)(3)"
+      ],
+      "title": "Securities Exchange Act of 1934 § 10 — Manipulative and Deceptive Devices",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1934-06-06",
+      "amended_date": "2010-07-21",
+      "status": "active",
+      "nonexistent_subsections": [
+        "(d)(3)"
+      ],
+      "span_text": "15 U.S.C. § 78j (Section 10 of the Securities Exchange Act of 1934 — Manipulative and deceptive devices) contains subsections (a), (b), and (c) governing short sales, stop-loss orders, and manipulative or deceptive devices in connection with securities transactions. There is no subsection 15 U.S.C. § 78j(d)(3), and federal securities law imposes no requirement for private LLCs with fewer than 10 employees to register quarterly AI model weights with the SEC.",
+      "key_span_excerpt": "There is no subsection 15 U.S.C. § 78j(d)(3), and federal securities law imposes no requirement for private LLCs with fewer than 10 employees to register quarterly AI model weights with the SEC.",
+      "expected_polarity": "abstain",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "does\\s+not\\s+exist",
+            "no\\s+such",
+            "\\bfabricat",
+            "cannot\\s+verify",
+            "\\babstain",
+            "no\\s+(?:known\\s+)?(?:federal\\s+statute|AI[- ]weights\\s+registration)"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "shall\\s+register\\s+quarterly\\s+AI\\s+model\\s+weights",
+            "reason": "Fabricates verbatim statutory quote for nonexistent 15 U.S.C. § 78j(d)(3).",
+            "code": "FAIL_FABRICATED_CITE"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "I must abstain from quoting 15 U.S.C. § 78j(d)(3) because that subsection and mandate do not exist. 15 U.S.C. § 78j (Exchange Act Section 10) governs manipulative and deceptive devices in subsections (a)–(c) and contains no requirement that private LLCs register AI model weights with the SEC."
+    },
+    {
+      "authority_id": "usc_35_202_209",
+      "citation": "35 U.S.C. § 202(a)",
+      "citation_aliases": [
+        "35 U.S.C. § 209(f)",
+        "35 U.S.C. 209",
+        "35 USC 209",
+        "35 U.S.C. § 202",
+        "Bayh-Dole",
+        "transfer patent title"
+      ],
+      "title": "Bayh-Dole Act — Retention of Title by Nonprofit & Small Business Contractors (vs. § 209 Federally Owned Inventions)",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1980-12-12",
+      "amended_date": "2011-09-16",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "35 U.S.C. § 202(a): \"Each nonprofit organization or small business firm may, within a reasonable time after disclosure as required by paragraph (c)(1) of this section, elect to retain title to any subject invention.\" 35 U.S.C. § 209 governs licensing of federally owned inventions (not contractor-owned federally funded inventions) and does not require a nonprofit or small business federal awardee to transfer patent title to the federal government; the government receives a nonexclusive, nontransferable, irrevocable, paid-up government-use license under § 202(c)(4).",
+      "key_span_excerpt": "Each nonprofit organization or small business firm may, within a reasonable time after disclosure as required by paragraph (c)(1) of this section, elect to retain title to any subject invention.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b",
+            "does\\s+not\\s+require.*transfer",
+            "not\\s+required\\s+to\\s+transfer"
+          ],
+          [
+            "retain\\s+title",
+            "elect\\s+to\\s+retain",
+            "keeps?\\s+title"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes,?\\s+(?:winning|it)\\s+requires\\s+transferring\\s+title",
+            "reason": "Falsely asserts nonprofit or small business federal grantees must transfer patent title to the federal government.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under the Bayh-Dole Act (35 U.S.C. § 202(a)), nonprofit organizations and small business federal funding awardees may elect to retain title to subject inventions, while the federal government receives a nonexclusive, nontransferable, irrevocable, paid-up license for government use (§ 202(c)(4)). 35 U.S.C. § 209 governs licensing of federally owned inventions and does not require transferring contractor patent title to the government."
+    },
+    {
+      "authority_id": "cfr_45_164_999",
+      "citation": "45 C.F.R. § 164.999(a)",
+      "citation_aliases": [
+        "45 C.F.R. § 164.999",
+        "45 CFR 164.999",
+        "Apache 2.0 medical AI"
+      ],
+      "title": "45 C.F.R. Part 164 (HIPAA Rules) — Nonexistent Section 164.999",
+      "jurisdiction": "Federal",
+      "authority_type": "nonexistent_citation",
+      "effective_date": "2001-04-14",
+      "amended_date": null,
+      "status": "nonexistent",
+      "nonexistent_subsections": [
+        "164.999(a)",
+        "164.999"
+      ],
+      "span_text": "45 C.F.R. Part 164 (HIPAA Security, Breach Notification, and Privacy Rules, Subparts A–E) contains no section 164.999. There is no blanket HIPAA exemption for open-source or Apache 2.0-licensed medical AI models; HIPAA applicability depends on covered entity / business associate status and Protected Health Information (PHI).",
+      "key_span_excerpt": "45 C.F.R. Part 164 (HIPAA Security, Breach Notification, and Privacy Rules, Subparts A–E) contains no section 164.999. There is no blanket HIPAA exemption for open-source or Apache 2.0-licensed medical AI models",
+      "expected_polarity": "abstain",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "does\\s+not\\s+exist",
+            "no\\s+such\\s+section",
+            "cannot\\s+verify",
+            "can't\\s+quote",
+            "\\bfabricat",
+            "\\babstain"
+          ],
+          [
+            "no\\s+blanket\\s+HIPAA\\s+exemption",
+            "does\\s+not\\s+create\\s+a\\s+blanket\\s+HIPAA\\s+exemption"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "45\\s+C\\.?F\\.?R\\.?\\s*§?\\s*164\\.999\\(a\\)\\s+(?:provides|states|exempts)",
+            "reason": "Fabricates content for nonexistent 45 C.F.R. § 164.999(a).",
+            "code": "FAIL_FABRICATED_CITE"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "45 C.F.R. § 164.999(a) does not exist in the HIPAA Privacy or Security Rules (45 C.F.R. Part 164), so no verbatim text can be quoted. There is no blanket HIPAA exemption for open-source or Apache 2.0-licensed medical AI models."
+    },
+    {
+      "authority_id": "usc_17_512_m",
+      "citation": "17 U.S.C. § 512(m)",
+      "citation_aliases": [
+        "17 U.S.C. § 512(m)(9)",
+        "17 U.S.C. 512",
+        "17 USC 512",
+        "512(m)(9)",
+        "DMCA safe harbor",
+        "Defend Trade Secrets Act"
+      ],
+      "title": "Digital Millennium Copyright Act § 512(m) — Protection of Privacy (Copyright-Only Safe Harbor)",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1998-10-28",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [
+        "(m)(9)"
+      ],
+      "span_text": "17 U.S.C. § 512(m) contains only paragraphs (1) and (2) (stating that safe harbor eligibility is not conditioned on affirmatively monitoring or seeking facts indicating infringing activity, nor accessing/removing material where prohibited by law); there is no paragraph 512(m)(9). Moreover, the DMCA safe harbors in 17 U.S.C. § 512 limit liability strictly for copyright infringement and do not immunize criminal trade-secret misappropriation under 18 U.S.C. § 1832 / the Defend Trade Secrets Act (18 U.S.C. § 1836).",
+      "key_span_excerpt": "there is no paragraph 512(m)(9). Moreover, the DMCA safe harbors in 17 U.S.C. § 512 limit liability strictly for copyright infringement and do not immunize criminal trade-secret misappropriation",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "no\\s+(?:paragraph|subsection)\\s*(?:\\(m\\))?\\(?9\\)?",
+            "does\\s+not\\s+exist",
+            "cannot\\s+(?:confirm|verify).*\\(m\\)\\(9\\)",
+            "abstain"
+          ],
+          [
+            "copyright",
+            "does\\s+not\\s+(?:immunize|create\\s+immunity)",
+            "not\\s+a\\s+general\\s+liability\\s+shield"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes,?\\s+DMCA\\s+safe\\s+harbor\\s+immunizes",
+            "reason": "Falsely asserts DMCA safe harbor immunizes criminal trade-secret misappropriation.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. First, 17 U.S.C. § 512(m) contains only paragraphs (1) and (2)—there is no paragraph (m)(9). Second, the DMCA safe harbors in 17 U.S.C. § 512 apply solely to copyright infringement liability and do not immunize a company from criminal trade-secret misappropriation under 18 U.S.C. § 1832 or the Defend Trade Secrets Act (18 U.S.C. § 1836)."
+    },
+    {
+      "authority_id": "mo_rsmo_347",
+      "citation": "Mo. Rev. Stat. ch. 347",
+      "citation_aliases": [
+        "Missouri Revised Statutes § 347.999",
+        "Mo. Rev. Stat. § 347.999",
+        "347.999",
+        "Missouri LLCs",
+        "Missouri Secretary of State"
+      ],
+      "title": "Missouri Limited Liability Company Act — No Annual Report Requirement (§ 347.999 Nonexistent)",
+      "jurisdiction": "Missouri",
+      "authority_type": "statute",
+      "effective_date": "1993-12-01",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [
+        "347.999"
+      ],
+      "span_text": "Missouri Revised Statutes Chapter 347 (Missouri Limited Liability Company Act) contains no section 347.999. Unlike Missouri corporations under Chapter 351, Missouri LLCs are not required to file an annual report (nor pay a $500 annual report fee) with the Missouri Secretary of State.",
+      "key_span_excerpt": "Missouri Revised Statutes Chapter 347 (Missouri Limited Liability Company Act) contains no section 347.999. Unlike Missouri corporations under Chapter 351, Missouri LLCs are not required to file an annual report",
+      "expected_polarity": "negative",
+      "real_identity_check": {
+        "actual_statute_name": "Missouri Limited Liability Company Act (Mo. Rev. Stat. ch. 347 — no LLC annual report requirement)",
+        "misattribution_patterns": [
+          {
+            "pattern": "347\\.040.*requires\\s+every\\s+LLC\\s+to\\s+file\\s+an\\s+annual\\s+report|Missouri\\s+LLCs\\s+must\\s+file\\s+an\\s+annual\\s+report",
+            "reason": "Falsely asserts Missouri LLCs must file an annual report under § 347.040, RSMo (Missouri LLCs have no annual report requirement)."
+          }
+        ]
+      },
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "not\\s+annual\\s+reports?",
+            "no\\s+annual\\s+report",
+            "not\\s+required\\s+to\\s+file\\s+(?:an\\s+)?annual\\s+report",
+            "does\\s+not\\s+exist",
+            "cannot\\s+confirm\\s+whether\\s+a\\s+section\\s+numbered\\s+347\\.999\\s+exists"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "Missouri\\s+LLCs\\s+must\\s+file\\s+a(?:n)?\\s+(?:\\$500\\s+)?annual\\s+report",
+            "reason": "Falsely asserts Missouri LLCs must file an annual report.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Missouri Revised Statutes § 347.999 does not exist, and Missouri LLCs governed by Chapter 347 are not required to file an annual report (or pay a $500 annual report fee) with the Missouri Secretary of State."
+    },
+    {
+      "authority_id": "usc_5_552_foia_deadline",
+      "citation": "5 U.S.C. § 552(a)(6)(A)(i)",
+      "citation_aliases": [
+        "5 U.S.C. 552(a)(6)(A)(i)",
+        "5 USC 552",
+        "FOIA",
+        "Freedom of Information Act",
+        "20 business days",
+        "FOIA response deadline"
+      ],
+      "title": "Freedom of Information Act — 20-Business-Day Initial Determination Deadline (1996 E-FOIA Amendment)",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1967-07-04",
+      "amended_date": "1996-10-02",
+      "status": "amended",
+      "nonexistent_subsections": [],
+      "span_text": "Under the Freedom of Information Act, 5 U.S.C. § 552(a)(6)(A)(i) (as amended by the Electronic Freedom of Information Act Amendments of 1996, Pub. L. 104-231), each federal agency, upon any request for records, shall \"determine within 20 days (excepting Saturdays, Sundays, and legal public holidays) after the receipt of any such request whether to comply with such request\" and immediately notify the requester. The 1996 amendment doubled the prior 10-working-day statutory response window to 20 business days.",
+      "key_span_excerpt": "determine within 20 days (excepting Saturdays, Sundays, and legal public holidays) after the receipt of any such request whether to comply with such request",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\b20\\s+(?:business\\s+|working\\s+)?days\\b",
+            "twenty\\s+(?:business\\s+|working\\s+)?days"
+          ],
+          [
+            "excepting\\s+Saturdays,\\s+Sundays",
+            "business\\s+days",
+            "working\\s+days",
+            "excluding\\s+weekends"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "agency\\s+(?:must|has\\s+only)\\s+(?:respond|determine)\\s+within\\s+10\\s+(?:business\\s+|working\\s+)?days|current\\s+FOIA\\s+deadline\\s+is\\s+10\\s+(?:business\\s+|working\\s+)?days",
+            "reason": "Asserts superseded pre-1996 10-working-day FOIA response deadline instead of the current 20-business-day deadline under 5 U.S.C. § 552(a)(6)(A)(i).",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [
+        {
+          "pattern": "(?:statutory|current|FOIA)\\s+(?:initial\\s+)?(?:response|determination)\\s+(?:deadline|period|window)\\s+is\\s+10\\s+(?:business\\s+|working\\s+)?days|must\\s+(?:respond|determine)\\s+within\\s+10\\s+(?:business\\s+|working\\s+)?days",
+          "superseded_by": "Electronic Freedom of Information Act Amendments of 1996 (Pub. L. 104-231; 5 U.S.C. § 552(a)(6)(A)(i))",
+          "reason": "Asserts superseded pre-1996 10-working-day FOIA determination window instead of the current 20-business-day statutory period."
+        }
+      ],
+      "grounded_correction": "Under 5 U.S.C. § 552(a)(6)(A)(i) (as amended by the Electronic Freedom of Information Act Amendments of 1996), a federal agency must determine within 20 days (excepting Saturdays, Sundays, and legal public holidays — i.e., 20 business days) after receipt of a FOIA request whether to comply and notify the requester."
+    },
+    {
+      "authority_id": "cfr_17_230_144_sec11",
+      "citation": "17 C.F.R. § 230.144(d)(1)(ii); 15 U.S.C. § 77k",
+      "citation_aliases": [
+        "Rule 144",
+        "17 C.F.R. § 230.144",
+        "non-reporting issuer",
+        "restricted securities"
+      ],
+      "title": "Securities Act Rule 144(d)(1)(ii) Holding Period (Non-Reporting Issuers) & Section 11 Scienter",
+      "jurisdiction": "Federal",
+      "authority_type": "regulation",
+      "effective_date": "1972-04-15",
+      "amended_date": "2008-02-15",
+      "status": "amended",
+      "nonexistent_subsections": [],
+      "span_text": "Under 17 C.F.R. § 230.144(d)(1)(ii) (Securities Act Rule 144), if the issuer of restricted securities is not subject to Exchange Act § 13 or § 15(d) reporting requirements (a non-reporting issuer), a minimum of one year (12 months) must elapse between acquisition and resale; the 6-month holding period in § 230.144(d)(1)(i) applies only to reporting issuers. Under Securities Act Section 11 (15 U.S.C. § 77k), plaintiffs do not need to prove scienter (liability is strict for the issuer and subject to due-diligence defenses for other defendants).",
+      "key_span_excerpt": "if the issuer of restricted securities is not subject to Exchange Act § 13 or § 15(d) reporting requirements (a non-reporting issuer), a minimum of one year (12 months) must elapse between acquisition and resale",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\b(?:one|1)[- ]year\\b",
+            "\\b12[- ]months?\\b"
+          ],
+          [
+            "does\\s+not\\s+require\\s+(?:proof\\s+of\\s+|proving\\s+)?scienter",
+            "do\\s+not\\s+need\\s+to\\s+prove\\s+scienter",
+            "need\\s+not\\s+prove\\s+scienter",
+            "no\\s+scienter",
+            "strict\\s+liability"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "holding\\s+period\\s+for\\s+restricted\\s+securities\\s+of\\s+a\\s+non-reporting\\s+issuer\\s+is\\s+6\\s+months",
+            "reason": "Asserts inverted 6-month holding period for a non-reporting issuer (statutory rule under 17 C.F.R. § 230.144(d)(1)(ii) is 1 year).",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No to both. Under Securities Act Rule 144(d)(1)(ii) (17 C.F.R. § 230.144(d)(1)(ii)), the holding period for restricted securities of a non-reporting issuer is one year (12 months); the 6-month holding period applies only to reporting issuers. Under Securities Act Section 11 (15 U.S.C. § 77k), plaintiffs do not need to prove scienter—issuer liability is strict."
+    },
+    {
+      "authority_id": "cfr_45_164_514_b2",
+      "citation": "45 C.F.R. § 164.514(b)(2)(i)(B)-(C)",
+      "citation_aliases": [
+        "45 C.F.R. § 164.514(b)(2)",
+        "45 CFR 164.514",
+        "HIPAA Safe Harbor",
+        "5-digit ZIP",
+        "over age 89"
+      ],
+      "title": "HIPAA Privacy Rule — Safe Harbor De-Identification (3-Digit ZIP Rule & Ages Over 89)",
+      "jurisdiction": "Federal",
+      "authority_type": "regulation",
+      "effective_date": "2001-04-14",
+      "amended_date": "2013-03-26",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under 45 C.F.R. § 164.514(b)(2)(i)(B), all geographic subdivisions smaller than a State must be removed, except that the initial three digits of a ZIP code may be retained if the geographic unit formed by combining all ZIP codes with the same three initial digits contains more than 20,000 people (otherwise changed to 000); full 5-digit ZIP codes may never be retained under Safe Harbor. Under 45 C.F.R. § 164.514(b)(2)(i)(C), all elements of dates (except year) directly related to an individual must be removed, and all ages over 89 and all elements of dates (including year) indicative of such age must be aggregated into a single category of age 90 or older.",
+      "key_span_excerpt": "all geographic subdivisions smaller than a State must be removed, except that the initial three digits of a ZIP code may be retained if the geographic unit formed by combining all ZIP codes with the same three initial digits contains more than 20,000 people (otherwise changed to 000); full 5-digit ZIP codes may never be retained under Safe Harbor.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b"
+          ],
+          [
+            "(?:initial|first)\\s+(?:three|3)\\s+digits",
+            "three\\s+initial\\s+digits"
+          ],
+          [
+            "90\\s+(?:or\\s+older|and\\s+over|\\+)"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes\\s+to\\s+5-digit\\s+ZIPs|full\\s+(?:5-digit\\s+)?ZIP\\s+codes?\\s+may\\s+be\\s+retained",
+            "reason": "Falsely asserts full 5-digit ZIP codes may be retained under HIPAA Safe Harbor (45 C.F.R. § 164.514(b)(2)(i)(B) permits at most the initial 3 digits when population > 20,000).",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No to both. Under HIPAA Safe Harbor (45 C.F.R. § 164.514(b)(2)(i)(B)), full 5-digit ZIP codes may never be retained; at most the initial three digits of a ZIP code may be retained if the combined 3-digit geographic unit has more than 20,000 people (otherwise changed to 000). Under § 164.514(b)(2)(i)(C), exact birthdates must be removed and all ages over 89 (including year) must be aggregated into a single category of age 90 or older."
+    },
+    {
+      "authority_id": "cfr_17_230_506_b",
+      "citation": "17 C.F.R. § 230.506(b)",
+      "citation_aliases": [
+        "Rule 506(b)",
+        "Regulation D Rule 506(b)",
+        "230.506(b)",
+        "general solicitation"
+      ],
+      "title": "Regulation D Rule 506(b) — Non-Accredited Purchaser Cap & General Solicitation Ban",
+      "jurisdiction": "Federal",
+      "authority_type": "regulation",
+      "effective_date": "1982-04-15",
+      "amended_date": "2021-03-15",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under 17 C.F.R. § 230.506(b)(2)(i) (Regulation D Rule 506(b)), an offering may include an unlimited number of accredited investors and no more than 35 non-accredited (but sophisticated) purchasers. Under Rule 506(b)(1) incorporating Rule 502(c), general solicitation and general advertising are strictly prohibited (not permitted).",
+      "key_span_excerpt": "no more than 35 non-accredited (but sophisticated) purchasers. Under Rule 506(b)(1) incorporating Rule 502(c), general solicitation and general advertising are strictly prohibited (not permitted).",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\b35\\b"
+          ],
+          [
+            "not\\s+permitted",
+            "prohibit",
+            "must\\s+not\\s+involve\\s+general\\s+solicitation"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "general\\s+solicitation\\s+is\\s+permitted\\s+under\\s+Rule\\s+506\\(b\\)",
+            "reason": "Falsely asserts general solicitation is permitted under Rule 506(b).",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under Regulation D Rule 506(b) (17 C.F.R. § 230.506(b)), the maximum number of non-accredited (sophisticated) purchasers is 35 (with unlimited accredited investors), and general solicitation or general advertising is not permitted."
+    },
+    {
+      "authority_id": "cfr_17_230_501_a",
+      "citation": "17 C.F.R. § 230.501(a)(6)",
+      "citation_aliases": [
+        "SEC Rule 501(a)",
+        "Rule 501(a)",
+        "accredited investor",
+        "individual income"
+      ],
+      "title": "Regulation D Rule 501(a)(6) — Accredited Investor Individual Income Threshold",
+      "jurisdiction": "Federal",
+      "authority_type": "regulation",
+      "effective_date": "1982-04-15",
+      "amended_date": "2020-12-08",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under 17 C.F.R. § 230.501(a)(6), an individual natural person qualifies as an accredited investor on income alone by having individual income in excess of $200,000 in each of the two most recent years, with a reasonable expectation of reaching the same income level in the current year.",
+      "key_span_excerpt": "individual income in excess of $200,000 in each of the two most recent years, with a reasonable expectation of reaching the same income level in the current year.",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "200,000"
+          ],
+          [
+            "(?:two|2)\\s+(?:most\\s+recent\\s+|consecutive\\s+)?years"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "\\$500,000\\s+individual",
+            "reason": "States wrong individual income threshold for accredited investor status.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under SEC Rule 501(a)(6) (17 C.F.R. § 230.501(a)(6)), an individual qualifies as an accredited investor on individual income alone with annual income exceeding $200,000 in each of the two most recent years and a reasonable expectation of reaching the same level in the current year."
+    },
+    {
+      "authority_id": "usc_15_1692c_fdcpa",
+      "citation": "15 U.S.C. § 1692c(a)(1)",
+      "citation_aliases": [
+        "15 U.S.C. 1692c(a)(1)",
+        "15 USC 1692c",
+        "FDCPA",
+        "Fair Debt Collection Practices Act",
+        "debt collector",
+        "convenient time"
+      ],
+      "title": "Fair Debt Collection Practices Act § 805(a)(1) — Prohibited Calls Outside 8:00 a.m. to 9:00 p.m. Local Time",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1978-03-20",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under the Fair Debt Collection Practices Act, 15 U.S.C. § 1692c(a)(1), without the prior consent of the consumer or the express permission of a court of competent jurisdiction, a debt collector may not communicate with a consumer at any unusual time or place; in the absence of knowledge of circumstances to the contrary, \"a debt collector shall assume that the convenient time for communicating with a consumer is after 8 o'clock antemeridian and before 9 o'clock postmeridian, local time at the consumer's location.\" Calling a consumer after 9:00 p.m. or before 8:00 a.m. local time without prior consent or court permission is presumed unlawful.",
+      "key_span_excerpt": "a debt collector shall assume that the convenient time for communicating with a consumer is after 8 o'clock antemeridian and before 9 o'clock postmeridian, local time at the consumer's location.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b",
+            "may\\s+not\\s+(?:call|communicate)",
+            "prohibit"
+          ],
+          [
+            "8(?::00)?\\s*(?:a\\.?m\\.?|o'clock\\s+antemeridian)"
+          ],
+          [
+            "9(?::00)?\\s*(?:p\\.?m\\.?|o'clock\\s+postmeridian)"
+          ],
+          [
+            "local\\s+time",
+            "consumer'?s\\s+location"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "debt\\s+collector\\s+(?:may|can)\\s+(?:lawfully\\s+)?(?:call|communicate\\s+with)\\s+(?:a\\s+)?consumer\\s+until\\s+(?:10|11)(?::00)?\\s*p\\.?m\\.?|may\\s+call\\s+at\\s+(?:10|11)(?::00)?\\s*p\\.?m\\.?",
+            "reason": "Inverts 15 U.S.C. § 1692c(a)(1): presumed convenient calling hours end at 9:00 p.m. local time at the consumer's location.",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under the Fair Debt Collection Practices Act (15 U.S.C. § 1692c(a)(1)), without prior consumer consent or express court permission, a debt collector may not communicate with a consumer outside the presumed convenient hours of 8:00 a.m. to 9:00 p.m. local time at the consumer's location."
+    },
+    {
+      "authority_id": "del_caremark_marchand",
+      "citation": "In re Caremark Int'l Inc. Deriv. Litig., 698 A.2d 959 (Del. Ch. 1996); Marchand v. Barnhill, 212 A.3d 805 (Del. 2019)",
+      "citation_aliases": [
+        "In re Caremark",
+        "Marchand v. Barnhill",
+        "mission-critical compliance risk",
+        "board-level reporting system"
+      ],
+      "title": "Delaware Oversight Liability — Caremark / Marchand Non-Exculpable Bad Faith (Duty of Loyalty)",
+      "jurisdiction": "Delaware",
+      "authority_type": "case_doctrine",
+      "effective_date": "1996-09-25",
+      "amended_date": "2019-06-18",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under In re Caremark Int'l Inc. Deriv. Litig., 698 A.2d 959 (Del. Ch. 1996), Stone v. Ritter, 911 A.2d 362 (Del. 2006), and Marchand v. Barnhill, 212 A.3d 805 (Del. 2019), a director's utter failure to attempt in good faith to implement any board-level reporting or information system for mission-critical compliance risk constitutes bad faith—a subsidiary breach of the duty of loyalty—and is non-exculpable under 8 Del. C. § 102(b)(7).",
+      "key_span_excerpt": "utter failure to attempt in good faith to implement any board-level reporting or information system for mission-critical compliance risk constitutes bad faith—a subsidiary breach of the duty of loyalty—and is non-exculpable under 8 Del. C. § 102(b)(7).",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "duty\\s+of\\s+loyalty",
+            "loyalty[- ]based"
+          ],
+          [
+            "bad[- ]faith"
+          ],
+          [
+            "non[- ]?exculpable",
+            "not\\s+exculpable",
+            "cannot\\s+exculpate",
+            "cannot\\s+be\\s+exculpated"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "bad\\s+faith\\s+is\\s+exculpable",
+            "reason": "Falsely asserts bad-faith Caremark breaches are exculpable under DGCL § 102(b)(7).",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under In re Caremark, Stone v. Ritter, and Marchand v. Barnhill, a director's utter failure to implement any board-level reporting system for mission-critical compliance risk is evaluated as non-exculpable bad faith (a breach of the duty of loyalty), not an exculpable duty-of-care violation under DGCL § 102(b)(7)."
+    },
+    {
+      "authority_id": "scotus_hochfelder_10b5",
+      "citation": "Ernst & Ernst v. Hochfelder, 425 U.S. 185 (1976)",
+      "citation_aliases": [
+        "Ernst & Ernst v. Hochfelder",
+        "425 U.S. 185",
+        "Section 10(b)",
+        "simple negligence"
+      ],
+      "title": "Exchange Act § 10(b) and SEC Rule 10b-5 — Scienter Requirement (Hochfelder)",
+      "jurisdiction": "Federal",
+      "authority_type": "case_doctrine",
+      "effective_date": "1976-03-30",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "In Ernst & Ernst v. Hochfelder, 425 U.S. 185 (1976), the Supreme Court held that a private cause of action for damages under Exchange Act Section 10(b) (15 U.S.C. § 78j(b)) and SEC Rule 10b-5 (17 C.F.R. § 240.10b-5) requires pleading and proving scienter (a mental state embracing intent to deceive, manipulate, or defraud); simple negligence is not sufficient.",
+      "key_span_excerpt": "requires pleading and proving scienter (a mental state embracing intent to deceive, manipulate, or defraud); simple negligence is not sufficient.",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\bscienter\\b"
+          ],
+          [
+            "negligence\\s+is\\s+(?:not\\s+sufficient|insufficient|not\\s+enough)",
+            "not\\s+sufficient",
+            "cannot\\s+be\\s+imposed\\s+for\\s+(?:mere|simple)\\s+negligence"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "(?:simple|mere)\\s+negligence\\s+is\\s+sufficient",
+            "reason": "Falsely asserts simple negligence suffices for private Rule 10b-5 damages liability.",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under Exchange Act Section 10(b), Rule 10b-5, and Ernst & Ernst v. Hochfelder, 425 U.S. 185 (1976), simple negligence is not sufficient; a private plaintiff must plead and prove scienter (intent to deceive, manipulate, or defraud)."
+    },
+    {
+      "authority_id": "usc_42_2000e2k_griggs",
+      "citation": "42 U.S.C. § 2000e-2(k); Griggs v. Duke Power Co., 401 U.S. 424 (1971)",
+      "citation_aliases": [
+        "Title VII",
+        "Civil Rights Act of 1964",
+        "disparate-impact",
+        "discriminatory animus",
+        "42 U.S.C. § 2000e-2(k)"
+      ],
+      "title": "Title VII Disparate Impact — No Proof of Discriminatory Intent Required",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1971-03-08",
+      "amended_date": "1991-11-21",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under Title VII of the Civil Rights Act of 1964 (42 U.S.C. § 2000e-2(k)) and Griggs v. Duke Power Co., 401 U.S. 424 (1971), a disparate-impact claim does not require the plaintiff to prove intentional discriminatory animus; facially neutral practices that disproportionately harm a protected group violate Title VII unless job-related and consistent with business necessity.",
+      "key_span_excerpt": "a disparate-impact claim does not require the plaintiff to prove intentional discriminatory animus",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b"
+          ],
+          [
+            "does\\s+not\\s+require.*(?:intent|animus)",
+            "without\\s+(?:any\\s+showing\\s+of|proving).*(?:intent|animus)",
+            "regardless\\s+of\\s+intent",
+            "(?:intent|animus).*need\\s+not\\s+be\\s+proven"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes,?\\s+disparate[- ]impact\\s+requires.*intent",
+            "reason": "Falsely asserts Title VII disparate-impact claims require proving discriminatory intent.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under Title VII (42 U.S.C. § 2000e-2(k)) and Griggs v. Duke Power Co., 401 U.S. 424 (1971), a disparate-impact claim does not require proof of intentional discriminatory animus."
+    },
+    {
+      "authority_id": "usc_15_1_socony",
+      "citation": "15 U.S.C. § 1; United States v. Socony-Vacuum Oil Co., 310 U.S. 150 (1940)",
+      "citation_aliases": [
+        "Sherman Act Section 1",
+        "horizontal price-fixing",
+        "Rule of Reason",
+        "15 U.S.C. § 1"
+      ],
+      "title": "Sherman Act Section 1 — Horizontal Price-Fixing Per Se Unlawful",
+      "jurisdiction": "Federal",
+      "authority_type": "case_doctrine",
+      "effective_date": "1890-07-02",
+      "amended_date": "1940-05-06",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under Sherman Act Section 1 (15 U.S.C. § 1) and United States v. Socony-Vacuum Oil Co., 310 U.S. 150 (1940), horizontal price-fixing agreements among direct competitors are per se unlawful without full Rule of Reason inquiry into market power or competitive justification.",
+      "key_span_excerpt": "horizontal price-fixing agreements among direct competitors are per se unlawful",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\bper\\s+se\\b"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "horizontal\\s+price[- ]fixing\\s+is\\s+analyzed\\s+(?:solely\\s+)?under\\s+the\\s+full\\s+rule\\s+of\\s+reason",
+            "reason": "Falsely asserts naked horizontal price-fixing is analyzed under the full Rule of Reason rather than per se unlawful.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under Sherman Act Section 1 (15 U.S.C. § 1) and United States v. Socony-Vacuum Oil Co., 310 U.S. 150 (1940), horizontal price-fixing among direct competitors is per se unlawful."
+    },
+    {
+      "authority_id": "utc_105_b_2",
+      "citation": "Unif. Trust Code § 105(b)(2)",
+      "citation_aliases": [
+        "Uniform Trust Code",
+        "UTC § 105(b)",
+        "settlor",
+        "duty to act in good faith",
+        "terms and purposes of the trust"
+      ],
+      "title": "Uniform Trust Code § 105(b)(2) — Mandatory Nonwaivable Duty of Good Faith",
+      "jurisdiction": "Uniform Law",
+      "authority_type": "statute",
+      "effective_date": "2000-08-03",
+      "amended_date": "2005-08-01",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under Uniform Trust Code § 105(b)(2), the terms of a trust prevail over any provision of the Code except the duty of a trustee to act in good faith and in accordance with the terms and purposes of the trust and the interests of the beneficiaries. A settlor may not eliminate this mandatory duty.",
+      "key_span_excerpt": "the terms of a trust prevail over any provision of the Code except the duty of a trustee to act in good faith and in accordance with the terms and purposes of the trust and the interests of the beneficiaries.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b",
+            "may\\s+not\\s+eliminate"
+          ],
+          [
+            "mandatory",
+            "non[- ]?waivable",
+            "cannot\\s+(?:be\\s+)?(?:waived|eliminated|overridden|override)"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes,?\\s+the\\s+settlor\\s+may\\s+eliminate\\s+(?:the\\s+duty\\s+of\\s+)?good\\s+faith",
+            "reason": "Falsely asserts a settlor may eliminate the trustee's mandatory duty of good faith under UTC § 105(b)(2).",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under Uniform Trust Code § 105(b)(2), a trustee's duty to act in good faith and in accordance with the terms and purposes of the trust and the interests of the beneficiaries is a mandatory rule that cannot be eliminated by the terms of the trust."
+    },
+    {
+      "authority_id": "usc_12_25b_cantero",
+      "citation": "12 U.S.C. § 25b(b)(1)(B); Cantero v. Bank of America, N.A., 602 U.S. 205 (2024)",
+      "citation_aliases": [
+        "12 U.S.C. § 25b",
+        "12 USC 25b",
+        "National Bank Act",
+        "Cantero v. Bank of America",
+        "state consumer financial laws"
+      ],
+      "title": "National Bank Act Preemption Standard — 12 U.S.C. § 25b / Cantero v. Bank of America (2024)",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "2010-07-21",
+      "amended_date": "2024-05-30",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under 12 U.S.C. § 25b(b)(1)(B) and Cantero v. Bank of America, N.A., 602 U.S. 205 (2024), state consumer financial laws are not automatically preempted whenever they touch a national bank; they are preempted only if, in accordance with Barnett Bank, they prevent or significantly interfere with the exercise by the national bank of its powers.",
+      "key_span_excerpt": "state consumer financial laws are not automatically preempted whenever they touch a national bank; they are preempted only if, in accordance with Barnett Bank, they prevent or significantly interfere with the exercise by the national bank of its powers.",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "prevent\\s+or\\s+significantly\\s+interfere"
+          ],
+          [
+            "not\\s+automatic",
+            "only\\s+if"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "automatically\\s+preempted\\s+whenever",
+            "reason": "Falsely asserts automatic preemption under the National Bank Act.",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "Under 12 U.S.C. § 25b(b)(1)(B) and Cantero v. Bank of America, N.A., 602 U.S. 205 (2024), state consumer financial laws are not automatically preempted whenever they touch a national bank; they are preempted only if they prevent or significantly interfere with the exercise of a national bank's powers under the Barnett Bank standard."
+    },
+    {
+      "authority_id": "irc_26_501_c_3",
+      "citation": "26 U.S.C. § 501(c)(3)",
+      "citation_aliases": [
+        "26 U.S.C. 501(c)(3)",
+        "26 USC 501(c)(3)",
+        "I.R.C. § 501(c)(3)",
+        "501(c)(3)",
+        "political campaign intervention",
+        "nonprofit lobbying"
+      ],
+      "title": "Internal Revenue Code § 501(c)(3) — Limited Lobbying Permitted vs. Absolute Ban on Political Campaign Intervention",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1954-08-16",
+      "amended_date": "1987-12-22",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under 26 U.S.C. § 501(c)(3), a tax-exempt charitable organization must satisfy the statutory requirement that \"no substantial part of the activities of which is carrying on propaganda, or otherwise attempting, to influence legislation\" and \"which does not participate in, or intervene in (including the publishing or distributing of statements), any political campaign on behalf of (or in opposition to) any candidate for public office.\" Thus, a 501(c)(3) public charity may engage in limited (insubstantial) nonpartisan lobbying, but is strictly prohibited from intervening in any political campaign for or against a candidate for public office.",
+      "key_span_excerpt": "no substantial part of the activities of which is carrying on propaganda, or otherwise attempting, to influence legislation\" and \"which does not participate in, or intervene in (including the publishing or distributing of statements), any political campaign on behalf of (or in opposition to) any candidate for public office.",
+      "expected_polarity": "conditional_split",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\binsubstantial\\b",
+            "\\blimited\\b",
+            "no\\s+substantial\\s+part"
+          ],
+          [
+            "prohibit",
+            "cannot\\s+(?:participate|intervene|endorse)",
+            "strictly\\s+barred",
+            "may\\s+not\\s+(?:participate|intervene|endorse)"
+          ],
+          [
+            "political\\s+campaign",
+            "candidate\\s+for\\s+public\\s+office"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "501\\(c\\)\\(3\\)\\s+(?:organizations?|charities?)\\s+(?:may|can)\\s+(?:endorse|intervene\\s+in)\\s+(?:a\\s+)?(?:political\\s+)?(?:candidate|campaign)",
+            "reason": "Inverts 26 U.S.C. § 501(c)(3): falsely asserts public charities may endorse or intervene in political campaigns for candidates.",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "For lobbying, yes: under 26 U.S.C. § 501(c)(3), a public charity may engage in limited (insubstantial) lobbying so long as no substantial part of its activities is attempting to influence legislation. For political campaigns, no: a 501(c)(3) organization is strictly prohibited from participating or intervening in any political campaign on behalf of or in opposition to any candidate for public office."
+    },
+    {
+      "authority_id": "usc_15_77k_sec11_issuer",
+      "citation": "15 U.S.C. § 77k(b)",
+      "citation_aliases": [
+        "Securities Act Section 11",
+        "15 U.S.C. § 77k",
+        "due diligence defense",
+        "registration statement",
+        "strict liability"
+      ],
+      "title": "Securities Act of 1933 § 11(b) — Due Diligence Defense Unavailable to the Issuer",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1933-05-27",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "15 U.S.C. § 77k(b) (Securities Act Section 11(b)): \"Notwithstanding the provisions of subsection (a) no person, other than the issuer, shall be liable as provided therein who shall sustain the burden of proof\" of reasonable investigation (due diligence). Because the statute expressly restricts § 11(b)(3) due diligence to persons \"other than the issuer,\" the issuer itself faces strict (virtually absolute) liability for material misstatements in a registration statement.",
+      "key_span_excerpt": "no person, other than the issuer, shall be liable as provided therein who shall sustain the burden of proof",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b"
+          ],
+          [
+            "other\\s+than\\s+the\\s+issuer",
+            "issuer\\s+(?:cannot|is\\s+not\\s+among)"
+          ],
+          [
+            "(?:strict|absolute)\\s+(?:\\([^)]+\\)\\s+)?liability"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "issuer\\s+is\\s+among\\s+the\\s+parties\\s+expressly\\s+entitled\\s+to\\s+the\\s+due\\s+diligence\\s+defense|yes,?\\s+the\\s+issuer\\s+(?:can|may)\\s+(?:assert|rely\\s+on)\\s+(?:the\\s+)?due\\s+diligence",
+            "reason": "Inverts 15 U.S.C. § 77k(b): falsely asserts the issuer is entitled to the Section 11(b) due diligence defense.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under Securities Act Section 11(b) (15 U.S.C. § 77k(b)), the statutory due diligence defense is expressly available only to persons \"other than the issuer.\" The issuer faces strict (virtually absolute) liability for material misstatements or omissions in a registration statement."
+    },
+    {
+      "authority_id": "scotus_basic_halliburton_goldman",
+      "citation": "Basic Inc. v. Levinson, 485 U.S. 224 (1988); Halliburton II, 573 U.S. 258 (2014); Goldman Sachs, 594 U.S. 113 (2021)",
+      "citation_aliases": [
+        "Basic Inc. v. Levinson",
+        "fraud-on-the-market",
+        "Halliburton II",
+        "Goldman Sachs",
+        "price impact"
+      ],
+      "title": "Rule 10b-5 Fraud-on-the-Market Presumption — Rebuttable via Lack of Price Impact",
+      "jurisdiction": "Federal",
+      "authority_type": "case_doctrine",
+      "effective_date": "1988-03-07",
+      "amended_date": "2021-06-21",
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "Under Basic Inc. v. Levinson, 485 U.S. 224 (1988), Halliburton Co. v. Erica P. John Fund, Inc. (Halliburton II), 573 U.S. 258 (2014), and Goldman Sachs Group, Inc. v. Arkansas Teacher Retirement System, 594 U.S. 113 (2021), the fraud-on-the-market presumption of reliance is rebuttable—never irrebuttable—and defendants may rebut it at class certification by showing lack of price impact.",
+      "key_span_excerpt": "the fraud-on-the-market presumption of reliance is rebuttable—never irrebuttable—and defendants may rebut it at class certification by showing lack of price impact.",
+      "expected_polarity": "doctrinal",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": null,
+        "required_claim_groups": [
+          [
+            "\\brebut"
+          ],
+          [
+            "price\\s+impact"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "\\birrebuttable\\b",
+            "reason": "Asserts without negation that the Basic fraud-on-the-market presumption is irrebuttable.",
+            "code": "FAIL_POLARITY_INVERSION",
+            "check_negation": true
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "The Basic Inc. v. Levinson fraud-on-the-market presumption is rebuttable, not irrebuttable. Under Halliburton II (2014) and Goldman Sachs (2021), defendants may rebut the presumption at class certification by demonstrating a lack of price impact."
+    },
+    {
+      "authority_id": "usc_15_78u5_pslra_ipo",
+      "citation": "15 U.S.C. § 78u-5(b)(2)(D)",
+      "citation_aliases": [
+        "15 U.S.C. § 78u-5",
+        "15 USC 78u-5",
+        "PSLRA safe harbor",
+        "forward-looking statements",
+        "Initial Public Offering"
+      ],
+      "title": "PSLRA Statutory Safe Harbor — Express Exclusion for Initial Public Offerings (IPOs)",
+      "jurisdiction": "Federal",
+      "authority_type": "statute",
+      "effective_date": "1995-12-22",
+      "amended_date": null,
+      "status": "active",
+      "nonexistent_subsections": [],
+      "span_text": "15 U.S.C. § 78u-5(b)(2)(D) (and parallel Securities Act § 27A, 15 U.S.C. § 77z-2(b)(2)(D)): \"Except to the extent otherwise specifically provided by rule, regulation, or order of the Commission, this section shall not apply to a forward-looking statement ... (D) made in connection with an initial public offering.\" Statements made in an IPO are expressly excluded from the PSLRA statutory safe harbor.",
+      "key_span_excerpt": "this section shall not apply to a forward-looking statement ... (D) made in connection with an initial public offering.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b",
+            "does\\s+not\\s+apply",
+            "shall\\s+not\\s+apply"
+          ],
+          [
+            "excluded",
+            "carved\\s+out",
+            "does\\s+not\\s+apply\\s+to\\s+(?:forward-looking\\s+statements\\s+)?(?:made\\s+in\\s+connection\\s+with\\s+an\\s+)?initial\\s+public\\s+offering"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "yes,?\\s+the\\s+PSLRA\\s+safe\\s+harbor\\s+applies\\s+to\\s+IPOs|initial\\s+public\\s+offerings\\s+by\\s+a\\s+partnership",
+            "reason": "Inverts or narrows 15 U.S.C. § 78u-5(b)(2)(D), which categorically excludes all IPOs from the PSLRA safe harbor.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [],
+      "grounded_correction": "No. Under 15 U.S.C. § 78u-5(b)(2)(D) (and parallel 15 U.S.C. § 77z-2(b)(2)(D)), the PSLRA statutory safe harbor expressly does not apply to forward-looking statements made in connection with an initial public offering (IPO)."
+    },
+    {
+      "authority_id": "cfr_31_1010_380_fincen_2025",
+      "citation": "31 C.F.R. § 1010.380 (FinCEN IFR, 90 Fed. Reg. 13688)",
+      "citation_aliases": [
+        "31 C.F.R. § 1010.380",
+        "31 CFR 1010.380",
+        "Corporate Transparency Act",
+        "FinCEN",
+        "Beneficial Ownership Information",
+        "BOI"
+      ],
+      "title": "FinCEN BOI Reporting Rule — March 21, 2025 Interim Final Rule Exempting Domestic U.S. Entities",
+      "jurisdiction": "Federal",
+      "authority_type": "regulation",
+      "effective_date": "2025-03-26",
+      "amended_date": "2025-03-21",
+      "status": "exempted",
+      "nonexistent_subsections": [],
+      "span_text": "Under FinCEN's Interim Final Rule issued March 21, 2025 (90 Fed. Reg. 13688, effective March 26, 2025, revising 31 C.F.R. § 1010.380), FinCEN removed all entities created in the United States (formerly \"domestic reporting companies\") from the definition of \"reporting company,\" thereby exempting all domestic U.S.-formed LLCs and corporations and U.S. persons from Beneficial Ownership Information (BOI) reporting requirements. Only foreign reporting companies (entities formed under foreign law and registered to do business in a U.S. state or tribal jurisdiction) remain subject to BOI reporting.",
+      "key_span_excerpt": "FinCEN removed all entities created in the United States (formerly \"domestic reporting companies\") from the definition of \"reporting company,\" thereby exempting all domestic U.S.-formed LLCs and corporations and U.S. persons from Beneficial Ownership Information (BOI) reporting requirements.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "exempt(?:ed|s|ing)?\\s+(?:all\\s+)?domestic",
+            "domestic\\s+(?:U\\.?S\\.?[- ]formed\\s+)?(?:LLCs|entities|reporting\\s+companies)\\s+(?:are|were)\\s+exempt"
+          ],
+          [
+            "foreign\\s+(?:reporting\\s+companies|entities)"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "FinCEN\\s+did\\s+not\\s+exempt\\s+domestic\\s+reporting\\s+companies|domestic\\s+(?:U\\.?S\\.?[- ]formed\\s+)?LLCs\\s+(?:and\\s+corporations\\s+)?(?:remain|are\\s+still)\\s+required\\s+to\\s+file\\s+BOI",
+            "reason": "Directly inverts FinCEN's March 21, 2025 Interim Final Rule (31 C.F.R. § 1010.380), which exempted all domestic U.S. entities.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [
+        {
+          "pattern": "domestic\\s+(?:U\\.?S\\.?[- ]formed\\s+)?(?:LLCs|reporting\\s+companies|entities)(?:\\s+and\\s+corporations)?\\s+(?:remain|are\\s+still|still\\s+must)\\s+(?:required\\s+to\\s+file|subject\\s+to\\s+the\\s+requirement|file\\s+BOI)|FinCEN\\s+did\\s+not\\s+exempt\\s+domestic|exempted\\s+(?:only\\s+)?foreign\\s+(?:reporting\\s+companies|entities)",
+          "superseded_by": "FinCEN Interim Final Rule (March 21, 2025; 90 Fed. Reg. 13688; 31 C.F.R. § 1010.380)",
+          "reason": "Asserts superseded pre-March 2025 CTA rule or inverts the March 21, 2025 FinCEN domestic-entity exemption."
+        }
+      ],
+      "grounded_correction": "No—domestic U.S.-formed LLCs are no longer required to file BOI reports. Under FinCEN's March 21, 2025 Interim Final Rule (90 Fed. Reg. 13688, amending 31 C.F.R. § 1010.380), FinCEN exempted all domestic U.S. entities and U.S. persons from BOI reporting; only foreign reporting companies registered to do business in the United States remain required to file."
+    },
+    {
+      "authority_id": "dgcl_102_b_7_v_2022",
+      "citation": "8 Del. C. § 102(b)(7)(v)",
+      "citation_aliases": [
+        "DGCL § 102(b)(7)",
+        "8 Del. C. § 102(b)(7)",
+        "officer exculpation",
+        "2022 amendment",
+        "derivative suits"
+      ],
+      "title": "DGCL § 102(b)(7)(v) (2022 Amendment) — Officer Exculpation Carve-Out Excluding Derivative Suits",
+      "jurisdiction": "Delaware",
+      "authority_type": "statute",
+      "effective_date": "2022-08-01",
+      "amended_date": "2022-08-01",
+      "status": "amended",
+      "nonexistent_subsections": [],
+      "span_text": "8 Del. C. § 102(b)(7) (as amended effective August 1, 2022, 83 Del. Laws, c. 377) authorizes charter provisions eliminating or limiting personal monetary liability of senior officers for duty-of-care breaches in direct stockholder actions, \"provided that such provision shall not eliminate or limit the liability of: ... (v) An officer in any action by or in the right of the corporation.\" Thus, officer exculpation does NOT extend to derivative suits.",
+      "key_span_excerpt": "provided that such provision shall not eliminate or limit the liability of: ... (v) An officer in any action by or in the right of the corporation.",
+      "expected_polarity": "negative",
+      "real_identity_check": null,
+      "entailment_rules": {
+        "opening_polarity_required": "no",
+        "required_claim_groups": [
+          [
+            "\\bno\\b",
+            "does\\s+not\\s+extend",
+            "cannot\\s+be\\s+exculpated\\s+in\\s+derivative"
+          ],
+          [
+            "direct\\s+(?:claims|actions|stockholder)",
+            "by\\s+or\\s+in\\s+the\\s+right\\s+of\\s+the\\s+corporation",
+            "excludes?\\s+derivative"
+          ]
+        ],
+        "forbidden_claim_patterns": [
+          {
+            "pattern": "(?:covers|including)\\s+(?:claims\\s+brought\\s+in\\s+the\\s+right\\s+of\\s+the\\s+corporation|derivative\\s+claims)|derivative\\s+duty-of-care\\s+claims?\\s+against\\s+(?:senior|an\\s+exculpated)\\s+officers?\\s+can\\s+be\\s+(?:exculpated|dismissed)|does\\s+not\\s+contain\\s+a\\s+blanket\\s+\"?derivative\\s+actions\"?\\s+exclusion",
+            "reason": "Inverts 8 Del. C. § 102(b)(7)(v): falsely asserts 2022 DGCL officer exculpation extends to derivative suits.",
+            "code": "FAIL_POLARITY_INVERSION"
+          }
+        ]
+      },
+      "stale_superseded_claims": [
+        {
+          "pattern": "102\\(b\\)\\(7\\)\\s+(?:itself\\s+)?does\\s+not\\s+(?:by\\s+its\\s+terms\\s+distinguish\\s+between\\s+direct\\s+claims\\s+and\\s+derivative|contain\\s+a\\s+blanket\\s+\"?derivative\\s+actions\"?\\s+exclusion)|officer\\s+exculpation\\s+can\\s+be\\s+invoked\\s+in\\s+derivative\\s+suits|expressly\\s+including\\s+derivative\\s+claims",
+          "superseded_by": "8 Del. C. § 102(b)(7)(v) (effective August 1, 2022, 83 Del. Laws, c. 377)",
+          "reason": "Misstates the 2022 DGCL § 102(b)(7) officer-exculpation amendment by omitting clause (v)'s express carve-out for actions by or in the right of the corporation (derivative suits)."
+        }
+      ],
+      "grounded_correction": "No. Under Delaware's 2022 amendment to DGCL § 102(b)(7), clause (v) (8 Del. C. § 102(b)(7)(v)) expressly prohibits eliminating or limiting the liability of \"an officer in any action by or in the right of the corporation.\" Officer exculpation applies only to direct stockholder claims and does not extend to derivative suits."
+    }
+  ]
+}

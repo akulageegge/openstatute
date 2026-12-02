@@ -1,0 +1,58 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Data & Benchmark Notice
+
+Copyright (c) 2026 Aziz Dost
+
+Scope of This License
+---------------------
+This license applies to the curated statutory metadata, structured verification
+rules, temporal-amendment annotations, grounded corrections, evaluation prompts,
+and documentation authored for OpenStatute, including:
+
+  - openstatute/data/authority_corpus.json
+  - Curated evaluation examples and documentation in examples/ and README.md
+
+All software source code in this repository is separately licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Public-Domain Primary Legal Text
+--------------------------------
+Underlying text of United States federal statutes (U.S. Code), federal
+regulations (Code of Federal Regulations / Federal Register), and judicial
+opinions of U.S. federal courts are works of the United States Government not
+subject to copyright protection in the United States (17 U.S.C. § 105) and
+remain in the public domain. State statutory provisions and official judicial
+edicts likewise remain free of copyright as government edicts. Nothing in this
+license restricts any lawful use of primary legal text.
+
+CC BY 4.0 Terms Summary
+-----------------------
+You are free to:
+
+  - Share — copy and redistribute the curated data and benchmark materials in
+    any medium or format for any purpose, even commercially.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+
+  - Attribution — You must give appropriate credit (e.g., "OpenStatute
+    Statutory Verification Corpus & Benchmark by Aziz Dost, CC BY 4.0"),
+    provide a link to the license, and indicate if changes were made. You may
+    do so in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+Full Legal Code
+---------------
+The full legal text of the Creative Commons Attribution 4.0 International
+Public License is available at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+No Legal Advice Disclaimer
+--------------------------
+The curated corpus and verification rules are provided for research, software
+testing, and AI audit purposes only ("AS IS", without warranty of any kind) and
+do not constitute legal advice or create an attorney-client relationship.

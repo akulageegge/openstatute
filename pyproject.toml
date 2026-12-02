@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openstatute"
+version = "0.1.0"
+description = "Deterministic local statutory span-verification toolkit and open-weight legal AI audit benchmark"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Aziz Dost" },
+]
+keywords = [
+    "legal-ai",
+    "ai-safety",
+    "statutory-verification",
+    "sqlite-fts5",
+    "hallucination-detection",
+    "access-to-justice",
+    "legal-aid",
+    "audit",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+dependencies = []
+
+[project.scripts]
+openstatute = "openstatute.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openstatute*"]
+
+[tool.setuptools.package-data]
+openstatute = ["data/*.json"]
